@@ -1,0 +1,16 @@
+# Bu dosyanın bulunması gereken yer app.py ile aynı klasörde olacak .streamlit/config.toml şeklinde olacak.Çünkü streamlit çalışırken bu yolu kullanır.
+
+[theme]                                     # Tema ayarları burada başlıyor. Bundan sonrakiler temaya ait.
+base = "light"                              # Açık tema 
+primaryColor = "#9D5B41"                  # terracotta: buton, slider, vurgular
+backgroundColor = "#F5F0E6"               # --bg: ana sayfa zemini
+secondaryBackgroundColor = "#FCF9F3"      # --paper: sohbet baloncukları, giriş kutuları
+textColor = "#43372D"                     # --brown: yazı rengi
+borderColor = "#DCCDB7"                   # --border: kutu kenarları, ayraçlar
+font = "serif"                              # eski tarih havası için serif yazı tipi
+
+# Sol menü için ayrı renkler (Streamlit 1.46 ve üzeri)
+[theme.sidebar]                             # Sadece sol menüyü etkileyen alt bölüm başlıyor. Üstteki [theme] ayarlarını sol menü için eziyor.
+backgroundColor = "#E9DFCE"               # --sidebar
+secondaryBackgroundColor = "#F5F0E6"      # menüdeki giriş kutuları
+borderColor = "#DCCDB7"                   # Menüdeki kenarlıklar

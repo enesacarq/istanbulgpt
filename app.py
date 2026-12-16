@@ -14,6 +14,38 @@ from rag.pdf_loader import PyPdfLoader                         # rag/pdf_loader.
 from rag.pipeline import RAGPipeline                           # rag/pipeline.py dosyasından, hepsini birleştiren ana akış
 from rag.vector_store import ChromaStore                       # rag/vector_store.py dosyasından, vektörleri saklayan
 
+# Dosya yollarını işletim sisteminden bağımsız yönetmek için
+from pathlib import Path
+
+
+
+# İcon ayarları
+# __file__: bu dosyanın yolu, örn: istanbulgpt/app.py
+# .parent: bir üst klasör, örn: istanbulgpt/
+# / "assets": o klasörün içindeki assets klasörü . assets klasörü, app.py ile aynı yerde olmalı
+ASSETS = Path(__file__).parent / "assets"
+
+# Tek ikon, her yerde aynı dosya
+ICON_PATH = ASSETS / "icon_tea_saucer_1024.png"
+
+# Dosya varsa yolunu al, yoksa None olsun
+# None olursa if LOGO: kontrolü sayesinde sayfa çökmez
+if ICON_PATH.exists():
+    ICON = str(ICON_PATH)                                      # Varsa yolunu string yap, ICON içine koy
+else: 
+    ICON = None                                                # Yoksa ICON içine None koy
+
+FAVICON = ICON                                                 # Tarayıcı sekmesi ikonu büyü harf yapma nedenim değişmemesi gerektiğindendir.
+LOGO = ICON                                                    # Sol menü, ana başlık ve sohbet avatarı için kendi ikonun
+AVATAR = ICON                                                  # sohbet avatarı için 
+
+# Dosyanın gerçek boyutu değişmez, sadece ekrandaki görünüm değişir
+SIDEBAR_ICON_WIDTH = 100                                       # Sol menüdeki ikon boyutu piksel olarak
+HERO_ICON_WIDTH = 120                                          # Ana başlıktaki ikon boyutu piksel olarak
+
+
+
+
 # Bu fonksiyon ağır işi bir kere yapıp sonucu saklar
 # Streamlit her etkileşimde dosyayı baştan çalıştırır, cache olmasa her soruda pipeline yeniden kurulurdu
 @st.cache_resource(show_spinner="Sistem hazırlanıyor...")      # İlk kurulumda ekranda bu yazı döner

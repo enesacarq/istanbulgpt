@@ -1,3 +1,9 @@
+# kendi venv klasörüm bu projeye özel
+.istanbulgpt/
+
+# Chroma vektor veritabani
+chroma_db/
+
 # Byte-compiled / optimized / DLL files
 __pycache__/
 *.py[codz]
